@@ -1,5 +1,11 @@
+/**
+ * API функцуудын төвлөрсөн файл
+ * Бүх endpoint дуудлагыг энд хадгална.
+ */
 import apiClient from './apiClient';
+import { toAbsoluteUrl, ENABLE_ADMIN_PANEL } from './env';
 
+// ── Types ────────────────────────────────────────────────────────
 export interface User {
   id: string;
   firstName: string;
@@ -24,84 +30,135 @@ export interface ApiResponse<T> {
   success: boolean;
   data: T;
   timestamp: string;
+  message?: string;
 }
 
+// ── Storage helpers ──────────────────────────────────────────────
+const STORAGE = {
+  ACCESS_TOKEN:  'access_token',
+  REFRESH_TOKEN: 'refresh_token',
+  USER:          'user',
+} as const;
+
+// ── Auth ─────────────────────────────────────────────────────────
 export const login = async (email: string, password: string): Promise<AuthResult> => {
   const { data } = await apiClient.post<ApiResponse<AuthResult>>('/auth/login', { email, password });
   const result = data.data;
 
   if (typeof window !== 'undefined') {
-    localStorage.setItem('access_token', result.accessToken);
-    localStorage.setItem('refresh_token', result.refreshToken);
-    localStorage.setItem('user', JSON.stringify(result.user));
+    localStorage.setItem(STORAGE.ACCESS_TOKEN,  result.accessToken);
+    localStorage.setItem(STORAGE.REFRESH_TOKEN, result.refreshToken);
+
+    // /auth/me-с бүрэн profile татаж хадгална
+    try {
+      const { data: meData } = await apiClient.get<ApiResponse<User>>('/auth/me');
+      localStorage.setItem(STORAGE.USER, JSON.stringify(meData.data));
+      result.user = meData.data;
+    } catch {
+      localStorage.setItem(STORAGE.USER, JSON.stringify(result.user));
+    }
   }
+
   return result;
 };
 
-export const logout = async () => {
+export const logout = async (): Promise<void> => {
   try {
     await apiClient.post('/auth/logout');
+  } catch {
+    // 401 байсан ч localStorage цэвэрлэнэ
   } finally {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('access_token');
-      localStorage.removeItem('refresh_token');
-      localStorage.removeItem('user');
+      Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
     }
   }
 };
 
 export const getStoredUser = (): User | null => {
   if (typeof window === 'undefined') return null;
-  const raw = localStorage.getItem('user');
-  return raw ? JSON.parse(raw) : null;
+  try {
+    const raw = localStorage.getItem(STORAGE.USER);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
 };
 
 export const isAuthenticated = (): boolean => {
   if (typeof window === 'undefined') return false;
-  return !!localStorage.getItem('access_token');
+  return !!localStorage.getItem(STORAGE.ACCESS_TOKEN);
 };
 
-export const getClaims = async () => {
+// ── Claims ───────────────────────────────────────────────────────
+export const getClaims = async (): Promise<any[]> => {
   const { data } = await apiClient.get<ApiResponse<any[]>>('/claims');
+  return data.data ?? [];
+};
+
+export const getClaimById = async (id: string): Promise<any> => {
+  const { data } = await apiClient.get<ApiResponse<any>>(`/claims/${id}`);
   return data.data;
 };
 
-export const getVehicles = async () => {
+// ── Vehicles ─────────────────────────────────────────────────────
+export const getVehicles = async (): Promise<any[]> => {
   const { data } = await apiClient.get<ApiResponse<any[]>>('/vehicles');
-  return data.data;
+  return data.data ?? [];
 };
 
-export const getAdminStats = async () => {
-  const { data } = await apiClient.get<ApiResponse<any>>('/admin/stats');
-  return data.data;
+// ── Images ───────────────────────────────────────────────────────
+/**
+ * Backend-с ирсэн /uploads/xxx.jpg → бүрэн URL болгох
+ */
+export const toImageUrl = (fileUrl: string): string => toAbsoluteUrl(fileUrl);
+
+// ── Admin (зөвхөн admin/adjuster эрхтэй хэрэглэгчид) ───────────
+function unwrap<T>(raw: any): T {
+  // TransformInterceptor: { success, data: { data: T } } эсвэл { success, data: T }
+  if (raw?.data?.data !== undefined) return raw.data.data;
+  if (raw?.data !== undefined) return raw.data;
+  return raw;
+}
+
+export const getAdminStats = async (): Promise<any> => {
+  if (!ENABLE_ADMIN_PANEL) return null;
+  const { data } = await apiClient.get('/admin/stats');
+  return unwrap(data);
 };
 
-export const getAdminQuickStats = async () => {
-  const { data } = await apiClient.get<ApiResponse<any>>('/admin/quick-stats');
-  return data.data;
+export const getAdminQuickStats = async (): Promise<any> => {
+  if (!ENABLE_ADMIN_PANEL) return null;
+  const { data } = await apiClient.get('/admin/quick-stats');
+  return unwrap(data);
 };
 
-export const getClaimsByStatus = async () => {
-  const { data } = await apiClient.get<ApiResponse<any[]>>('/admin/claims-by-status');
-  return data.data;
+export const getClaimsByStatus = async (): Promise<any[]> => {
+  const { data } = await apiClient.get('/admin/claims-by-status');
+  const result = unwrap<any[]>(data);
+  return Array.isArray(result) ? result : [];
 };
 
-export const getClaimsByDay = async (days = 7) => {
-  const { data } = await apiClient.get<ApiResponse<any[]>>(`/admin/claims-by-day?days=${days}`);
-  return data.data;
+export const getClaimsByDay = async (days = 7): Promise<any[]> => {
+  const { data } = await apiClient.get(`/admin/claims-by-day?days=${days}`);
+  const result = unwrap<any[]>(data);
+  return Array.isArray(result) ? result : [];
 };
 
-export const getTopDamageTypes = async () => {
-  const { data } = await apiClient.get<ApiResponse<any[]>>('/admin/top-damage-types');
-  return data.data;
+export const getTopDamageTypes = async (): Promise<any[]> => {
+  const { data } = await apiClient.get('/admin/top-damage-types');
+  const result = unwrap<any[]>(data);
+  return Array.isArray(result) ? result : [];
 };
 
-export const getFraudAlerts = async () => {
-  const { data } = await apiClient.get<ApiResponse<any[]>>('/admin/fraud-alerts');
-  return data.data;
+export const getFraudAlerts = async (): Promise<any[]> => {
+  if (!ENABLE_ADMIN_PANEL) return [];
+  const { data } = await apiClient.get('/admin/fraud-alerts');
+  const result = unwrap<any[]>(data);
+  return Array.isArray(result) ? result : [];
 };
 
-export const getDisputedClaims = async () => {
-  const { data } = await apiClient.get<ApiResponse<any[]>>('/admin/disputed-claims');
-  return data.data;
+export const getDisputedClaims = async (): Promise<any[]> => {
+  const { data } = await apiClient.get('/admin/disputed-claims');
+  const result = unwrap<any[]>(data);
+  return Array.isArray(result) ? result : [];
 };

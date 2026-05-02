@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>е-Үнэлгээ | AI Даатгалын Систем</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--primary:#1A56DB;
+--primary-dark:#1344b8;
+--primary-light:#EFF6FF;
+--secondary:#0E9F6E;
+--secondary-light:#ECFDF5;
+--danger:#E02424;
+--danger-light:#FEF2F2;
+--warning:#FF8A00;
+--warning-light:#FFF8EE;
+--purple:#7C3AED;
+--purple-light:#F5F3FF;
+--bg:#F9FAFB;
+--surface:#FFFFFF;
+--border:#E5E7EB;
+--text:#111928;
+--muted:#6B7280;
+--light:#9CA3AF;
+--radius:12px;
+--radius-sm:8px;
+--radius-lg:16px;
+--shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+--shadow-md:0 4px 12px rgba(0,0,0,0.1);
+}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;padding:0 24px}
+.nav-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;fill:white}
+.logo-text{font-size:17px;font-weight:800;color:var(--text)}
+.logo-text span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{padding:7px 14px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;transition:all .15s}
+.nav-link:hover{background:var(--bg);color:var(--text)}
+.nav-cta{padding:8px 18px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;background:var(--primary);color:white;text-decoration:none;transition:all .15s}
+.nav-cta:hover{background:var(--primary-dark)}
+
+/* SECTIONS */
+section{padding:80px 24px}
+.container{max-width:1200px;margin:0 auto}
+
+/* HERO */
+.hero{padding-top:120px;padding-bottom:80px;background:linear-gradient(160deg,#F8FAFF 0%,#EFF6FF 40%,#F0FDF4 100%)}
+.hero-content{max-width:760px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);border:1px solid rgba(26,86,219,.2);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--primary);margin-bottom:28px;letter-spacing:.5px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary)}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.1;letter-spacing:-2px;color:var(--text);margin-bottom:20px}
+h1 em{font-style:normal;color:var(--primary)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:560px;margin:0 auto 40px;line-height:1.7;font-weight:500}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:700;background:var(--primary);color:white;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(26,86,219,.3)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,219,.4)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--radius);font-size:15px;font-weight:700;background:white;color:var(--text);text-decoration:none;border:1.5px solid var(--border);transition:all .2s}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:56px;border:1px solid var(--border)}
+.stat-item{background:white;padding:28px 24px;text-align:center}
+.stat-num{font-size:36px;font-weight:800;color:var(--primary);letter-spacing:-2px;line-height:1}
+.stat-label{font-size:13px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* HOW IT WORKS */
+.section-title{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:12px}
+.section-sub{font-size:16px;color:var(--muted);text-align:center;margin-bottom:56px;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.step-card{background:white;border-radius:var(--radius-lg);padding:32px 28px;border:1px solid var(--border);position:relative;transition:box-shadow .2s}
+.step-card:hover{box-shadow:var(--shadow-md)}
+.step-num{font-size:11px;font-weight:800;color:var(--primary);letter-spacing:2px;margin-bottom:20px;font-family:'JetBrains Mono',monospace}
+.step-icon{width:52px;height:52px;border-radius:var(--radius);margin-bottom:20px;display:flex;align-items:center;justify-content:center}
+.step-icon svg{width:26px;height:26px}
+.step-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.step-desc{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.feature-card{background:white;border-radius:var(--radius-lg);padding:28px;border:1px solid var(--border);transition:all .2s}
+.feature-card:hover{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,.08)}
+.feature-icon{width:44px;height:44px;border-radius:var(--radius-sm);margin-bottom:18px;display:flex;align-items:center;justify-content:center}
+.feature-icon svg{width:22px;height:22px}
+.feature-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.feature-desc{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* APP DEMO */
+.demo-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.demo-phone{background:white;border-radius:28px;border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--shadow-md);max-width:340px;margin:0 auto}
+.phone-header{background:var(--primary);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.phone-header-title{color:white;font-size:16px;font-weight:700}
+.phone-back{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.phone-body{padding:20px}
+
+/* CLAIM CARD */
+.claim-card{background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:12px;border:1px solid var(--border);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+.claim-card:hover{border-color:var(--primary);background:var(--primary-light)}
+.claim-accent{width:4px;border-radius:4px;align-self:stretch}
+.claim-info{flex:1}
+.claim-number{font-size:13px;font-weight:700;color:var(--primary)}
+.claim-loc{font-size:12px;color:var(--muted);margin-top:2px}
+.claim-badge{padding:3px 8px;border-radius:100px;font-size:10px;font-weight:700}
+.badge-approved{background:#D1FAE5;color:#065F46}
+.badge-pending{background:#FEF3C7;color:#92400E}
+.badge-draft{background:#F3F4F6;color:#374151}
+.badge-rejected{background:#FEE2E2;color:#991B1B}
+.badge-processing{background:#EDE9FE;color:#5B21B6}
+
+/* AI CARD */
+.ai-card{background:white;border-radius:var(--radius-lg);border:1.5px solid rgba(124,58,237,.2);overflow:hidden;margin-bottom:16px}
+.ai-card-header{background:rgba(124,58,237,.05);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(124,58,237,.1)}
+.ai-badge{background:var(--purple);color:white;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:1px}
+.ai-amount{text-align:center;padding:20px 16px;background:white}
+.ai-amount-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ai-amount-value{font-size:28px;font-weight:800;color:var(--purple);letter-spacing:-1px;margin:4px 0}
+.ai-amount-note{font-size:11px;color:var(--light)}
+.ai-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+.ai-btn-approve{padding:12px;border-radius:var(--radius-sm);background:var(--secondary);color:white;font-weight:700;font-size:13px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.ai-btn-approve:hover{background:#0a7a55}
+.ai-btn-dispute{padding:12px;border-radius:var(--radius-sm);background:var(--danger-light);color:var(--danger);font-weight:700;font-size:13px;border:1.5px solid rgba(224,36,36,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.ai-btn-dispute:hover{background:#fdd}
+
+/* IMAGE UPLOAD AREA */
+.upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:16px}
+.upload-area:hover{border-color:var(--primary);background:var(--primary-light)}
+.upload-icon{font-size:32px;margin-bottom:8px}
+.upload-text{font-size:13px;font-weight:600;color:var(--muted)}
+.upload-hint{font-size:12px;color:var(--light);margin-top:4px}
+
+/* IMG GRID */
+.img-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.img-thumb{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:1;position:relative}
+.img-thumb-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.img-status{position:absolute;bottom:4px;left:4px;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700}
+
+/* DEMO TEXT CONTENT */
+.demo-content{padding:24px 0}
+.demo-tag{display:inline-flex;align-items:center;gap:6px;background:var(--purple-light);border:1px solid rgba(124,58,237,.2);border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--purple);margin-bottom:20px}
+.demo-title{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;line-height:1.2}
+.demo-desc{font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.7}
+.demo-feature{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.demo-feature-icon{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.demo-feature-text{font-size:14px;color:var(--muted);font-weight:500}
+.demo-feature-text strong{color:var(--text);font-weight:700}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:960px;margin:0 auto}
+.pricing-card{background:white;border-radius:var(--radius-lg);padding:32px 28px;border:1.5px solid var(--border);transition:all .2s;position:relative;overflow:hidden}
+.pricing-card.featured{border-color:var(--primary);box-shadow:0 0 0 4px rgba(26,86,219,.08)}
+.pricing-featured-badge{position:absolute;top:0;right:0;background:var(--primary);color:white;font-size:11px;font-weight:700;padding:6px 14px;border-bottom-left-radius:var(--radius-sm);letter-spacing:.5px}
+.pricing-plan{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pricing-price{font-size:40px;font-weight:800;letter-spacing:-2px;margin-bottom:4px}
+.pricing-price span{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pricing-desc{font-size:14px;color:var(--muted);margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.pricing-feature{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.check{color:var(--secondary);flex-shrink:0}
+.pricing-btn{display:block;text-align:center;padding:12px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none;margin-top:28px;transition:all .2s}
+.pricing-btn-primary{background:var(--primary);color:white}
+.pricing-btn-primary:hover{background:var(--primary-dark)}
+.pricing-btn-outline{background:white;color:var(--primary);border:1.5px solid var(--primary)}
+.pricing-btn-outline:hover{background:var(--primary-light)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:var(--radius-lg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:1}
+.modal-title{font-size:17px;font-weight:700}
+.modal-close{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)}
+.modal-close:hover{background:var(--bg)}
+.modal-body{padding:24px}
+.form-group{margin-bottom:20px}
+.form-label{font-size:13px;font-weight:700;color:var(--text);display:block;margin-bottom:6px}
+.form-input{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-size:14px;font-family:'Manrope',sans-serif;color:var(--text);transition:border .15s;background:white}
+.form-input:focus{outline:none;border-color:var(--primary)}
+.form-select{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-size:14px;font-family:'Manrope',sans-serif;color:var(--text);background:white;cursor:pointer}
+.form-textarea{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-size:14px;font-family:'Manrope',sans-serif;color:var(--text);min-height:100px;resize:vertical;background:white}
+.form-textarea:focus{outline:none;border-color:var(--primary)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:white}
+.btn-modal-cancel{padding:10px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:white;font-size:14px;font-weight:600;cursor:pointer;font-family:'Manrope',sans-serif}
+.btn-modal-cancel:hover{background:var(--bg)}
+.btn-modal-submit{padding:10px 20px;border-radius:var(--radius-sm);border:none;background:var(--primary);color:white;font-size:14px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif}
+.btn-modal-submit:hover{background:var(--primary-dark)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:3000;background:var(--text);color:white;padding:14px 20px;border-radius:var(--radius);font-size:14px;font-weight:600;box-shadow:var(--shadow-md);transform:translateY(80px);opacity:0;transition:all .3s;max-width:340px;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--secondary)}
+.toast.error{background:var(--danger)}
+
+/* TABS */
+.tabs{display:flex;gap:0;background:var(--bg);border-radius:var(--radius-sm);padding:4px;margin-bottom:28px;border:1px solid var(--border)}
+.tab{flex:1;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s;border:none;background:none;font-family:'Manrope',sans-serif}
+.tab.active{background:white;color:var(--text);box-shadow:var(--shadow)}
+
+/* DASHBOARD SECTION */
+.dashboard-preview{background:white;border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden}
+.dashboard-sidebar{background:var(--text);width:220px;min-height:500px;padding:20px;flex-shrink:0}
+.dashboard-layout{display:flex}
+.sidebar-logo{color:white;font-size:16px;font-weight:800;margin-bottom:32px;display:flex;align-items:center;gap:8px}
+.sidebar-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:4px;transition:all .15s}
+.sidebar-nav-item:hover,.sidebar-nav-item.active{background:rgba(255,255,255,.12);color:white}
+.sidebar-nav-item svg{width:18px;height:18px}
+.dashboard-main{flex:1;padding:24px;overflow:hidden}
+.stats-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--bg);border-radius:var(--radius);padding:16px;border:1px solid var(--border)}
+.stat-card-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.stat-card-value{font-size:24px;font-weight:800;letter-spacing:-1px}
+.stat-card-sub{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* CLAIM LIST TABLE */
+.claims-table{width:100%;border-collapse:collapse}
+.claims-table th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.claims-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--bg)}
+.claims-table tr:hover td{background:var(--bg)}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.7);padding:60px 24px 32px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand-name{color:white;font-size:18px;font-weight:800;margin-bottom:12px}
+.footer-brand-desc{font-size:14px;line-height:1.7;max-width:280px}
+.footer-col-title{color:white;font-size:13px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.footer-link{display:block;font-size:14px;margin-bottom:8px;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+.footer-link:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both}
+.fade-up-1{animation-delay:.1s}
+.fade-up-2{animation-delay:.2s}
+.fade-up-3{animation-delay:.3s}
+
+/* STATUS DOT */
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.dot-approved{background:#0E9F6E}
+.dot-pending{background:#FF8A00}
+.dot-draft{background:#9CA3AF}
+.dot-rejected{background:#E02424}
+.dot-processing{background:#7C3AED}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .demo-wrapper{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .dashboard-sidebar{display:none}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* SECTION BACKGROUNDS */
+.bg-white{background:white}
+.bg-subtle{background:linear-gradient(180deg,#F9FAFB 0%,white 100%)}
+
+/* DAMAGE PARTS */
+.damage-part{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:8px}
+.damage-part-name{font-size:13px;font-weight:600;flex:1}
+.damage-sev{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.sev-minor{background:#D1FAE5;color:#065F46}
+.sev-moderate{background:#FEF3C7;color:#92400E}
+.sev-severe{background:#FEE2E2;color:#991B1B}
+.conf-bar{height:5px;background:#E5E7EB;border-radius:100px;overflow:hidden;flex:1}
+.conf-fill{height:100%;background:var(--primary);border-radius:100px}
+
+/* VEHICLE CARD */
+.vehicle-card{background:white;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;display:flex;margin-bottom:12px;transition:all .15s}
+.vehicle-card:hover{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,.08)}
+.vehicle-accent{width:4px;background:var(--primary)}
+.vehicle-body{padding:14px 16px;flex:1}
+.vehicle-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.vehicle-plate{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:4px;display:inline-block;margin-top:6px}
+.vehicle-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vehicle-chip{background:var(--bg);border:1px solid var(--border);border-radius:100px;padding:2px 10px;font-size:11px;color:var(--muted);font-weight:600}
+
+/* PROGRESS BAR */
+.progress-wrap{background:#E5E7EB;border-radius:100px;overflow:hidden;height:6px;margin:8px 0}
+.progress-fill{height:100%;border-radius:100px;background:var(--secondary);transition:width .5s ease}
+
+/* NOTIFICATIONS */
+.notif-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--bg)}
+.notif-icon{width:44px;height:44px;border-radius:var(--radius-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.notif-content{flex:1}
+.notif-title{font-size:14px;font-weight:600}
+.notif-body{font-size:13px;color:var(--muted);margin-top:2px}
+.notif-time{font-size:11px;color:var(--light);margin-top:4px}
+
+/* HERO ILLUSTRATION */
+.hero-visual{max-width:800px;margin:48px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-card{background:white;border-radius:var(--radius-lg);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-card-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.hero-card-value{font-size:22px;font-weight:800;letter-spacing:-1px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5zM7.5 14c-.83 0-1.5.67-1.5 1.5S6.67 17 7.5 17 9 16.33 9 15.5 8.33 14 7.5 14zm9 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/></svg>
+      </div>
+      <span class="logo-text"><span>е</span>-Үнэлгээ</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how" class="nav-link">Хэрхэн ажилдаг</a>
+      <a href="#features" class="nav-link">Боломжууд</a>
+      <a href="#demo" class="nav-link">Демо</a>
+      <a href="#pricing" class="nav-link">Үнэ</a>
+      <a href="#" class="nav-link" onclick="openModal('loginModal');return false">Нэвтрэх</a>
+      <a href="#" class="nav-cta" onclick="openModal('registerModal');return false">Үнэгүй эхлэх</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:120px 24px 80px">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">AI технологид тулгуурласан систем</div>
+      <h1 class="fade-up fade-up-1">Ослын <em>үнэлгээ</em><br>мгнамын дотор</h1>
+      <p class="hero-sub fade-up fade-up-2">Зургаа upload хийхэд л AI автоматаар гэмтлийг таньж, засварын зардлыг тооцоолно. Даатгалын процесс хэзээнийхээс хялбар.</p>
+      <div class="hero-btns fade-up fade-up-3">
+        <a href="#" class="btn-primary" onclick="openModal('registerModal');return false">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Үнэгүй эхлэх
+        </a>
+        <a href="#demo" class="btn-outline">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8z"/></svg>
+          Хэрхэн ажилдаг вэ
+        </a>
+      </div>
+      <div class="stats-row fade-up" style="animation-delay:.4s">
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">AI нарийвчлал</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">&lt;30с</div>
+          <div class="stat-label">Шинжилгээний хугацаа</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5к+</div>
+          <div class="stat-label">Нуугдмал хураамж</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="bg-white">
+  <div class="container">
+    <div class="section-title">Хэрхэн ажилдаг вэ?</div>
+    <div class="section-sub">Гурван алхмаар даатгалын нэхэмжлэлийг шийдвэрлэ</div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon" style="background:#EFF6FF">
+          <svg fill="#1A56DB" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <div class="step-title">Мэдээлэл үүсгэх</div>
+        <div class="step-desc">Ослын мэдээллийг оруулж шинэ claim үүсгэнэ</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon" style="background:#ECFDF5">
+          <svg fill="#0E9F6E" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div class="step-title">Зураг оруулах</div>
+        <div class="step-desc">Гэмтсэн машины зургийг 360° орчим авна</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon" style="background:#F5F3FF">
+          <svg fill="#7C3AED" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </div>
+        <div class="step-title">AI шинжилгээ</div>
+        <div class="step-desc">Gemini AI гэмтлийг таньж зардлыг тооцоолно</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon" style="background:#FFF8EE">
+          <svg fill="#FF8A00" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div class="step-title">Зөвшөөрөх</div>
+        <div class="step-desc">Үнэлгээтэй санал нийлж claim баталгаажуулна</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-title">Бүрэн функционал систем</div>
+    <div class="section-sub">Даатгалын бүх үйл явцыг нэг дор удирдана</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#EFF6FF">
+          <svg fill="#1A56DB" viewBox="0 0 24 24" width="22" height="22"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        </div>
+        <div class="feature-title">Машин бүртгэл</div>
+        <div class="feature-desc">Олон машин нэмж, даатгалын мэдээлэл хадгалж, claim-тэй холбоно</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#F5F3FF">
+          <svg fill="#7C3AED" viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="feature-title">AI гэмтэл тодорхойлолт</div>
+        <div class="feature-desc">Google Gemini AI зургийг шинжлэж гэмтлийн хэсэг, ноцтой байдал, зардлыг тооцоолно</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#ECFDF5">
+          <svg fill="#0E9F6E" viewBox="0 0 24 24" width="22" height="22"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="feature-title">Монголын үнийн тооцоо</div>
+        <div class="feature-desc">Улаанбаатарын засварын газруудын бодит үнэд тулгуурласан нарийн тооцоо</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FEF2F2">
+          <svg fill="#E02424" viewBox="0 0 24 24" width="22" height="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="feature-title">Санал нийлэхгүй хүсэлт</div>
+        <div class="feature-desc">AI үнэлгээтэй санал нийлэхгүй бол мэргэжилтэнд дахин шалгуулж болно</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FFF8EE">
+          <svg fill="#FF8A00" viewBox="0 0 24 24" width="22" height="22"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        </div>
+        <div class="feature-title">Polling шинэчлэл</div>
+        <div class="feature-desc">AI боловсруулж байх үед дэлгэцийг шинэчилж статусыг цаг алдалгүй харуулна</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#E5E7EB">
+          <svg fill="#374151" viewBox="0 0 24 24" width="22" height="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <div class="feature-title">Админ хяналт</div>
+        <div class="feature-desc">Dashboard, fraud detection, санал нийлэхгүй claim-үүдийн менежмент</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DEMO -->
+<section id="demo" class="bg-white">
+  <div class="container">
+    <div class="demo-wrapper">
+      <!-- Phone Mock -->
+      <div>
+        <div class="demo-phone" id="demoPhone">
+          <!-- Tab switcher -->
+          <div style="padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--border)">
+            <div class="tabs" style="margin:0">
+              <button class="tab active" onclick="switchDemo('claims',this)">Claim-үүд</button>
+              <button class="tab" onclick="switchDemo('images',this)">Зургууд</button>
+              <button class="tab" onclick="switchDemo('vehicles',this)">Машин</button>
+            </div>
+          </div>
+
+          <!-- CLAIMS DEMO -->
+          <div id="demo-claims" style="padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div>
+                <div style="font-size:16px;font-weight:800">Мэдэгдлүүд</div>
+                <div style="font-size:12px;color:var(--muted)">3 мэдэгдэл</div>
+              </div>
+              <button onclick="openModal('newClaimModal')" style="width:36px;height:36px;border-radius:8px;background:var(--primary);border:none;cursor:pointer;color:white;font-size:20px;display:flex;align-items:center;justify-content:center">+</button>
+            </div>
+            <div class="claim-card" onclick="openModal('claimDetailModal')">
+              <div class="claim-accent" style="background:#0E9F6E"></div>
+              <div class="claim-info">
+                <div class="claim-number">CLM-2026-00001</div>
+                <div class="claim-loc">Чингэлтэй дүүрэг, Энхтайвны өргөн чөлөө</div>
+              </div>
+              <div><div class="claim-badge badge-approved">Зөвшөөрсөн</div><div style="font-size:11px;color:var(--light);text-align:right;margin-top:4px">5-р сар 1</div></div>
+            </div>
+            <div class="claim-card" onclick="openModal('claimDetailModal')">
+              <div class="claim-accent" style="background:#FF8A00"></div>
+              <div class="claim-info">
+                <div class="claim-number">CLM-2026-00002</div>
+                <div class="claim-loc">Сүхбаатар дүүрэг, Бага тойруу</div>
+              </div>
+              <div><div class="claim-badge badge-pending">Хянагдаж байна</div><div style="font-size:11px;color:var(--light);text-align:right;margin-top:4px">5-р сар 2</div></div>
+            </div>
+            <div class="claim-card" onclick="openModal('claimDetailModal')">
+              <div class="claim-accent" style="background:#7C3AED"></div>
+              <div class="claim-info">
+                <div class="claim-number">CLM-2026-00003</div>
+                <div class="claim-loc">Хан-Уул дүүрэг, Их тойруу</div>
+              </div>
+              <div><div class="claim-badge badge-processing">AI шинжилгээ</div><div style="font-size:11px;color:var(--light);text-align:right;margin-top:4px">5-р сар 3</div></div>
+            </div>
+          </div>
+
+          <!-- IMAGES DEMO -->
+          <div id="demo-images" style="display:none;padding:16px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">CLM-2026-00002 зургууд</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:12px">2/3 боловсруулагдсан</div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:66%"></div></div>
+            <div style="font-size:11px;color:var(--muted);text-align:right;margin-bottom:12px">2/3</div>
+            <div class="img-grid">
+              <div class="img-thumb"><div class="img-thumb-bg" style="background:#D1FAE5;font-size:28px">🚗</div><div class="img-status badge-approved">Дүн гарсан</div></div>
+              <div class="img-thumb"><div class="img-thumb-bg" style="background:#FEE2E2;font-size:28px">🔧</div><div class="img-status badge-approved">Дүн гарсан</div></div>
+              <div class="img-thumb"><div class="img-thumb-bg" style="background:#EDE9FE;font-size:28px">⏳</div><div class="img-status badge-processing">Боловсруулж байна</div></div>
+            </div>
+            <!-- AI Assessment Card -->
+            <div class="ai-card">
+              <div class="ai-card-header">
+                <div style="width:32px;height:32px;border-radius:8px;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;font-size:14px">✨</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:700">AI Үнэлгээ</div>
+                  <div style="font-size:11px;color:var(--muted)">Зөвшөөрөх эсвэл маргалдах</div>
+                </div>
+                <div class="ai-badge">AI</div>
+              </div>
+              <div class="ai-amount">
+                <div class="ai-amount-label">Тооцоолсон засварын зардал</div>
+                <div class="ai-amount-value">₮485,000</div>
+                <div class="ai-amount-note">Gemini AI-ийн шинжилгээнд үндэслэн тооцоолсон</div>
+              </div>
+              <div style="margin:0 16px 8px;text-align:center;font-size:13px;font-weight:600;color:var(--text)">Энэ үнэлгээтэй санал нийлж байна уу?</div>
+              <div class="ai-actions">
+                <button class="ai-btn-approve" onclick="showToast('Claim амжилттай баталгаажлаа!','success')">✓ Зөвшөөрөх</button>
+                <button class="ai-btn-dispute" onclick="openModal('disputeModal')">✕ Санал нийлэхгүй</button>
+              </div>
+              <div style="font-size:11px;color:var(--light);padding:0 16px 12px;text-align:center">Зөвшөөрвөл claim баталгаажна. Санал нийлэхгүй бол мэргэжилтэн шалгана.</div>
+            </div>
+
+            <!-- Damage Parts -->
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px">🔍 Илэрсэн гэмтэл</div>
+            <div class="damage-part">
+              <div class="damage-part-name">Front bumper</div>
+              <div class="damage-sev sev-moderate">Дунд</div>
+              <div class="conf-bar"><div class="conf-fill" style="width:87%"></div></div>
+              <div style="font-size:11px;color:var(--muted)">87%</div>
+            </div>
+            <div class="damage-part">
+              <div class="damage-part-name">Hood</div>
+              <div class="damage-sev sev-minor">Бага</div>
+              <div class="conf-bar"><div class="conf-fill" style="width:72%"></div></div>
+              <div style="font-size:11px;color:var(--muted)">72%</div>
+            </div>
+            <div class="damage-part">
+              <div class="damage-part-name">Left headlight</div>
+              <div class="damage-sev sev-severe">Хүнд</div>
+              <div class="conf-bar"><div class="conf-fill" style="width:94%"></div></div>
+              <div style="font-size:11px;color:var(--muted)">94%</div>
+            </div>
+          </div>
+
+          <!-- VEHICLES DEMO -->
+          <div id="demo-vehicles" style="display:none;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div>
+                <div style="font-size:16px;font-weight:800">Миний машинууд</div>
+                <div style="font-size:12px;color:var(--muted)">2 машин бүртгэлтэй</div>
+              </div>
+              <button onclick="openModal('newVehicleModal')" style="width:36px;height:36px;border-radius:8px;background:var(--primary);border:none;cursor:pointer;color:white;font-size:20px;display:flex;align-items:center;justify-content:center">+</button>
+            </div>
+            <div class="vehicle-card">
+              <div class="vehicle-accent"></div>
+              <div class="vehicle-body">
+                <div class="vehicle-name">Toyota Aqua</div>
+                <div style="font-size:12px;color:var(--muted)">2014 он • Цагаан</div>
+                <div class="vehicle-plate">1234УБА</div>
+                <div class="vehicle-chips">
+                  <div class="vehicle-chip">⛽ Гибрид</div>
+                  <div class="vehicle-chip">Монгол Даатгал</div>
+                </div>
+              </div>
+              <div style="padding:14px 12px;display:flex;align-items:center">
+                <button onclick="showToast('Устгах амжилттай','success')" style="width:32px;height:32px;border-radius:8px;background:#FEF2F2;border:none;cursor:pointer;color:var(--danger);font-size:14px;display:flex;align-items:center;justify-content:center">🗑</button>
+              </div>
+            </div>
+            <div class="vehicle-card">
+              <div class="vehicle-accent" style="background:var(--secondary)"></div>
+              <div class="vehicle-body">
+                <div class="vehicle-name">Toyota Land Cruiser Prado</div>
+                <div style="font-size:12px;color:var(--muted)">2018 он • Хар</div>
+                <div class="vehicle-plate">5678УБА</div>
+                <div class="vehicle-chips">
+                  <div class="vehicle-chip">🛢️ Дизель</div>
+                  <div class="vehicle-chip">АРД Даатгал</div>
+                </div>
+              </div>
+              <div style="padding:14px 12px;display:flex;align-items:center">
+                <button onclick="showToast('Устгах амжилттай','success')" style="width:32px;height:32px;border-radius:8px;background:#FEF2F2;border:none;cursor:pointer;color:var(--danger);font-size:14px;display:flex;align-items:center;justify-content:center">🗑</button>
+              </div>
+            </div>
+            <button onclick="openModal('newVehicleModal')" style="width:100%;padding:14px;border-radius:var(--radius);border:2px dashed var(--border);background:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--primary);font-family:'Manrope',sans-serif;margin-top:8px">+ Машин нэмэх</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo text -->
+      <div class="demo-content">
+        <div class="demo-tag">✨ Амьд демо</div>
+        <div class="demo-title">Аппын бүх функц<br>вэб дээр ажиллана</div>
+        <div class="demo-desc">Мобайл апптай адил логик, адил UI. Claim үүсгэх, зураг оруулах, AI үнэлгээ авах, маргалдах — бүгд нэг газраас.</div>
+        <div class="demo-feature">
+          <div class="demo-feature-icon" style="background:#EFF6FF"><svg width="18" height="18" fill="#1A56DB" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <div class="demo-feature-text"><strong>Claim жагсаалт</strong> — статус, байршил, огноотой</div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feature-icon" style="background:#F5F3FF"><svg width="18" height="18" fill="#7C3AED" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div class="demo-feature-text"><strong>AI шинжилгээний дүн</strong> — гэмтсэн хэсэг, зардал</div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feature-icon" style="background:#ECFDF5"><svg width="18" height="18" fill="#0E9F6E" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+          <div class="demo-feature-text"><strong>Машин бүртгэл</strong> — нэмэх, устгах, харах</div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feature-icon" style="background:#FFF8EE"><svg width="18" height="18" fill="#FF8A00" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+          <div class="demo-feature-text"><strong>Бодит мэдэгдэл</strong> — статус өөрчлөгдөхөд</div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:12px">
+          <a href="#" class="btn-primary" onclick="openModal('registerModal');return false" style="font-size:14px;padding:12px 22px">Бүртгүүлэх →</a>
+          <a href="#" class="btn-outline" onclick="openModal('newClaimModal');return false" style="font-size:14px;padding:12px 22px">Claim үүсгэх</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD PREVIEW -->
+<section style="padding:80px 24px;background:var(--text)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="hero-badge" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)">Зөвхөн Админд</div>
+      <div style="font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1.5px;color:white;margin-top:16px;margin-bottom:12px">Хяналтын самбар</div>
+      <div style="font-size:16px;color:rgba(255,255,255,.6)">Бүх claim, хэрэглэгч, гэмтлийн статистик нэг дор</div>
+    </div>
+    <div class="dashboard-preview">
+      <div class="dashboard-layout">
+        <div class="dashboard-sidebar">
+          <div class="sidebar-logo">
+            <div style="width:28px;height:28px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">🚗</div>
+            е-Үнэлгээ
+          </div>
+          <div class="sidebar-nav-item active">
+            <svg fill="white" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            Хяналт
+          </div>
+          <div class="sidebar-nav-item">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+            Claim-үүд
+          </div>
+          <div class="sidebar-nav-item">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            Хэрэглэгч
+          </div>
+          <div class="sidebar-nav-item">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            Fraud Alert
+          </div>
+        </div>
+        <div class="dashboard-main">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px">Сүүлийн 30 хоногийн тойм</div>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <div class="stat-card-label">Нийт claim</div>
+              <div class="stat-card-value" style="color:var(--primary)">247</div>
+              <div class="stat-card-sub">↑ 12% өнгөрсөн сараас</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Зөвшөөрсөн</div>
+              <div class="stat-card-value" style="color:var(--secondary)">189</div>
+              <div class="stat-card-sub">76.5% зөвшөөрлийн хувь</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Нийт төлбөр</div>
+              <div class="stat-card-value" style="color:var(--warning);font-size:18px">₮94.2M</div>
+              <div class="stat-card-sub">Дундаж ₮498K</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Санал нийлэхгүй</div>
+              <div class="stat-card-value" style="color:var(--danger)">8</div>
+              <div class="stat-card-sub">Шалгалт хүлээж байна</div>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px">Сүүлийн claim-үүд</div>
+          <table class="claims-table">
+            <thead>
+              <tr>
+                <th>Claim №</th>
+                <th>Статус</th>
+                <th>Зардал</th>
+                <th>Огноо</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono" style="font-size:12px">CLM-2026-00247</td><td><span class="status-dot dot-approved"></span><span style="font-size:12px">Зөвшөөрсөн</span></td><td style="font-size:12px">₮485,000</td><td style="font-size:12px;color:var(--muted)">05.03</td></tr>
+              <tr><td class="mono" style="font-size:12px">CLM-2026-00246</td><td><span class="status-dot dot-pending"></span><span style="font-size:12px">Хянагдаж байна</span></td><td style="font-size:12px">₮1,200,000</td><td style="font-size:12px;color:var(--muted)">05.03</td></tr>
+              <tr><td class="mono" style="font-size:12px">CLM-2026-00245</td><td><span class="status-dot dot-processing"></span><span style="font-size:12px">AI шинжилгээ</span></td><td style="font-size:12px">₮320,000</td><td style="font-size:12px;color:var(--muted)">05.02</td></tr>
+              <tr><td class="mono" style="font-size:12px">CLM-2026-00244</td><td><span class="status-dot dot-rejected"></span><span style="font-size:12px">Татгалзсан</span></td><td style="font-size:12px">—</td><td style="font-size:12px;color:var(--muted)">05.02</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="bg-white">
+  <div class="container">
+    <div class="section-title">Ил тод үнэ</div>
+    <div class="section-sub">Хэрэгцээндээ тохирсон тарифыг сонго</div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Хувь хүн</div>
+        <div class="pricing-price">Үнэгүй</div>
+        <div class="pricing-desc">Хувийн даатгалын нэхэмжлэлд тохиромжтой</div>
+        <div class="pricing-feature"><span class="check">✓</span> 3 claim сард</div>
+        <div class="pricing-feature"><span class="check">✓</span> 5 машин бүртгэл</div>
+        <div class="pricing-feature"><span class="check">✓</span> AI шинжилгээ</div>
+        <div class="pricing-feature"><span class="check">✓</span> Мобайл апп</div>
+        <a href="#" class="pricing-btn pricing-btn-outline" onclick="openModal('registerModal');return false">Эхлэх</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-featured-badge">ХАМГИЙН СОНГОМОЛ</div>
+        <div class="pricing-plan">Бизнес</div>
+        <div class="pricing-price">₮49,900 <span>/ сар</span></div>
+        <div class="pricing-desc">Жижиг, дунд даатгалын компаниуд</div>
+        <div class="pricing-feature"><span class="check">✓</span> Хязгааргүй claim</div>
+        <div class="pricing-feature"><span class="check">✓</span> Админ хяналтын самбар</div>
+        <div class="pricing-feature"><span class="check">✓</span> Fraud detection</div>
+        <div class="pricing-feature"><span class="check">✓</span> API хандалт</div>
+        <div class="pricing-feature"><span class="check">✓</span> Adjuster эрх</div>
+        <a href="#" class="pricing-btn pricing-btn-primary" onclick="openModal('registerModal');return false">Бүртгүүлэх</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Энтерпрайз</div>
+        <div class="pricing-price">Тохиролцох</div>
+        <div class="pricing-desc">Томоохон даатгалын компаниуд</div>
+        <div class="pricing-feature"><span class="check">✓</span> Тусгайлсан server</div>
+        <div class="pricing-feature"><span class="check">✓</span> SLA баталгаа</div>
+        <div class="pricing-feature"><span class="check">✓</span> Тусгай загварчлал</div>
+        <div class="pricing-feature"><span class="check">✓</span> 24/7 дэмжлэг</div>
+        <a href="#" class="pricing-btn pricing-btn-outline" onclick="showToast('Холбоо барих хүсэлт илгээгдлээ','success');return false">Холбоо барих</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 24px;background:linear-gradient(135deg,var(--primary) 0%,#7C3AED 100%)">
+  <div class="container" style="text-align:center">
+    <div style="font-size:clamp(28px,4vw,44px);font-weight:800;color:white;letter-spacing:-2px;margin-bottom:16px">Өнөөдөр эхэл</div>
+    <div style="font-size:17px;color:rgba(255,255,255,.8);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto">Хэдэн минутын дотор бүртгүүлж, AI үнэлгээний давуу талыг мэд</div>
+    <a href="#" class="btn-primary" onclick="openModal('registerModal');return false" style="background:white;color:var(--primary);font-size:16px;padding:16px 36px;box-shadow:0 4px 20px rgba(0,0,0,.2)">Үнэгүй бүртгүүлэх →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">е-Үнэлгээ</div>
+        <div class="footer-brand-desc">AI технологид тулгуурласан Монголын даатгалын нэхэмжлэлийн систем. Ослын үнэлгээг хурдан, шударга, хялбар болгоно.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Систем</div>
+        <a href="#" class="footer-link">Нэвтрэх</a>
+        <a href="#" class="footer-link">Бүртгүүлэх</a>
+        <a href="#how" class="footer-link">Хэрхэн ажилдаг</a>
+        <a href="#features" class="footer-link">Боломжууд</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Тусламж</div>
+        <a href="#" class="footer-link">Гарын авлага</a>
+        <a href="#" class="footer-link">API баримт</a>
+        <a href="#" class="footer-link">Холбоо барих</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Хууль эрх зүй</div>
+        <a href="#" class="footer-link">Нууцлалын бодлого</a>
+        <a href="#" class="footer-link">Үйлчилгээний нөхцөл</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 е-Үнэлгээ. Бүх эрх хуулиар хамгаалагдсан.</div>
+      <div>Улаанбаатар, Монгол Улс</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOnBg(event,'loginModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Нэвтрэх</div>
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Имэйл хаяг</label>
+        <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Нууц үг</label>
+        <input type="password" class="form-input" placeholder="Нууц үгээ оруулна уу" id="loginPass">
+      </div>
+      <div style="text-align:right;margin-top:8px;margin-bottom:16px">
+        <a href="#" style="font-size:13px;color:var(--primary);text-decoration:none;font-weight:600">Нууц үг мартсан уу?</a>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('loginModal')">Болих</button>
+      <button class="btn-modal-submit" onclick="handleLogin()">Нэвтрэх</button>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal" onclick="closeModalOnBg(event,'registerModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Бүртгүүлэх</div>
+      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Нэр</label>
+          <input type="text" class="form-input" placeholder="Бат">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Овог</label>
+          <input type="text" class="form-input" placeholder="Эрдэнэ">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Имэйл хаяг</label>
+        <input type="email" class="form-input" placeholder="bat@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Утасны дугаар</label>
+        <input type="tel" class="form-input" placeholder="+97699001122">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Нууц үг</label>
+        <input type="password" class="form-input" placeholder="Дор хаяж 8 тэмдэгт">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Нууц үг давтах</label>
+        <input type="password" class="form-input" placeholder="Нууц үгийг давтана уу">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('registerModal')">Болих</button>
+      <button class="btn-modal-submit" onclick="handleRegister()">Бүртгүүлэх</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Claim Modal -->
+<div class="modal-overlay" id="newClaimModal" onclick="closeModalOnBg(event,'newClaimModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Мэдэгдэл гаргах</div>
+      <button class="modal-close" onclick="closeModal('newClaimModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Тээвэр хэрэгсэл *</label>
+        <select class="form-select">
+          <option value="">Машин сонгоно уу...</option>
+          <option>Toyota Aqua — 1234УБА</option>
+          <option>Toyota Land Cruiser Prado — 5678УБА</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ослын төрөл *</label>
+        <select class="form-select">
+          <option value="">Ослын төрөл сонгоно уу...</option>
+          <option>🚗 Мөргөлдөөн</option>
+          <option>⬅️ Ар талаас</option>
+          <option>↔️ Хажуугийн цохилт</option>
+          <option>🌨️ Цаг агаар</option>
+          <option>📋 Бусад</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ослын огноо *</label>
+          <input type="date" class="form-input" id="claimDate">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Ослын байршил *</label>
+          <input type="text" class="form-input" placeholder="Дүүрэг, гудамж...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ослын тайлбар *</label>
+        <textarea class="form-textarea" placeholder="Ослын нөхцөл байдлыг дэлгэрэнгүй тайлбарлана уу (дор хаяж 10 тэмдэгт)..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('newClaimModal')">Болих</button>
+      <button class="btn-modal-submit" onclick="handleNewClaim()">Мэдэгдэл илгээх</button>
+    </div>
+  </div>
+</div>
+
+<!-- Claim Detail Modal -->
+<div class="modal-overlay" id="claimDetailModal" onclick="closeModalOnBg(event,'claimDetailModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">CLM-2026-00002</div>
+      <button class="modal-close" onclick="closeModal('claimDetailModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+        <div class="claim-badge badge-pending" style="font-size:12px;padding:5px 12px">Хянагдаж байна</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700">Ослын төрөл</div><div style="font-size:14px;font-weight:600;margin-top:3px">Мөргөлдөөн</div></div>
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700">Огноо</div><div style="font-size:14px;font-weight:600;margin-top:3px">2026/05/02</div></div>
+          <div style="grid-column:1/-1"><div style="font-size:11px;color:var(--muted);font-weight:700">Байршил</div><div style="font-size:14px;font-weight:600;margin-top:3px">Сүхбаатар дүүрэг, Бага тойруу</div></div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px">Тооцоолсон засварын зардал</div>
+      <div class="ai-card">
+        <div class="ai-amount" style="padding:16px">
+          <div class="ai-amount-label">AI тооцоолсон дүн</div>
+          <div class="ai-amount-value" style="font-size:24px">₮485,000</div>
+        </div>
+        <div class="ai-actions">
+          <button class="ai-btn-approve" onclick="showToast('Claim амжилттай баталгаажлаа! 🎉','success');closeModal('claimDetailModal')">✓ Зөвшөөрөх</button>
+          <button class="ai-btn-dispute" onclick="openModal('disputeModal');closeModal('claimDetailModal')">✕ Санал нийлэхгүй</button>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px;margin-top:16px">Машин</div>
+      <div style="background:var(--bg);border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:center">
+        <div style="width:40px;height:40px;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px">🚗</div>
+        <div>
+          <div style="font-size:14px;font-weight:700">Toyota Aqua</div>
+          <div style="font-size:12px;color:var(--muted)">2014 он • Цагаан</div>
+          <div class="vehicle-plate" style="font-size:10px;padding:2px 6px">1234УБА</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('claimDetailModal')">Хаах</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dispute Modal -->
+<div class="modal-overlay" id="disputeModal" onclick="closeModalOnBg(event,'disputeModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Санал нийлэхгүй байх</div>
+      <button class="modal-close" onclick="closeModal('disputeModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--bg);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div style="font-size:13px;color:var(--muted)">AI тооцоолсон дүн</div>
+        <div style="font-size:17px;font-weight:800;color:var(--purple)">₮485,000</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Санал нийлэхгүй шалтгаан *</label>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Яагаад энэ үнэлгээтэй санал нийлэхгүй байгаагаа тайлбарлана уу</div>
+        <textarea class="form-textarea" id="disputeReason" placeholder="Жишээ: Засварын бодит зардал хамаагүй өндөр байна. Хаалганы хугарал оруулагдаагүй..."></textarea>
+      </div>
+      <div style="background:#FFF8EE;border:1px solid rgba(255,138,0,.2);border-radius:var(--radius-sm);padding:12px;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text)">
+        ⚠️ Хүсэлт илгээсний дараа мэргэжилтэн таны claim-г дахин шалгаж 3-5 ажлын өдрийн дотор холбоо барина.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('disputeModal')">Болих</button>
+      <button class="btn-modal-submit" style="background:var(--danger)" onclick="handleDispute()">Хүсэлт илгээх</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Vehicle Modal -->
+<div class="modal-overlay" id="newVehicleModal" onclick="closeModalOnBg(event,'newVehicleModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Машин нэмэх</div>
+      <button class="modal-close" onclick="closeModal('newVehicleModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Брэнд *</label>
+          <select class="form-select">
+            <option>Toyota</option>
+            <option>Lexus</option>
+            <option>Hyundai</option>
+            <option>BMW</option>
+            <option>Mercedes-Benz</option>
+            <option>Nissan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Загвар *</label>
+          <input type="text" class="form-input" placeholder="Land Cruiser Prado">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Үйлдвэрлэсэн он *</label>
+          <input type="number" class="form-input" placeholder="2020" min="1990" max="2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Өнгө *</label>
+          <select class="form-select">
+            <option>Цагаан</option>
+            <option>Хар</option>
+            <option>Мөнгөлөг</option>
+            <option>Саарал</option>
+            <option>Цэнхэр</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Улсын дугаар *</label>
+        <input type="text" class="form-input" placeholder="1234УБА">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Түлшний төрөл</label>
+        <select class="form-select">
+          <option>⛽ Бензин</option>
+          <option>🛢️ Дизель</option>
+          <option>⚡ Цахилгаан</option>
+          <option>🔋 Гибрид</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('newVehicleModal')">Болих</button>
+      <button class="btn-modal-submit" onclick="handleNewVehicle()">Хадгалах</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function closeModalOnBg(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000)
+}
+
+function handleLogin(){
+  const email=document.getElementById('loginEmail').value;
+  const pass=document.getElementById('loginPass').value;
+  if(!email||!pass){showToast('Имэйл болон нууц үгийг оруулна уу','error');return}
+  closeModal('loginModal');
+  showToast('Тавтай морил! Амжилттай нэвтэрлээ 👋','success')
+}
+
+function handleRegister(){
+  closeModal('registerModal');
+  showToast('Бүртгэл амжилттай үүслээ! Тавтай морил 🎉','success')
+}
+
+function handleNewClaim(){
+  const date=document.getElementById('claimDate').value;
+  if(!date){showToast('Огноо оруулна уу','error');return}
+  closeModal('newClaimModal');
+  showToast('CLM-2026-00004 амжилттай үүслээ!','success')
+}
+
+function handleDispute(){
+  const r=document.getElementById('disputeReason').value;
+  if(!r||r.trim().length<5){showToast('Дор хаяж 5 тэмдэгтээр тайлбарлана уу','error');return}
+  closeModal('disputeModal');
+  showToast('Хүсэлт бүртгэгдлээ. Мэргэжилтэн холбоо барина 📋','success')
+}
+
+function handleNewVehicle(){
+  closeModal('newVehicleModal');
+  showToast('Машин амжилттай нэмэгдлээ!','success')
+}
+
+function switchDemo(tab,btn){
+  ['claims','images','vehicles'].forEach(t=>{
+    const el=document.getElementById('demo-'+t);
+    if(el)el.style.display=t===tab?'block':'none'
+  });
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active')
+}
+
+// Set today's date as default
+document.getElementById('claimDate').valueAsDate=new Date();
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href.length>1&&href.startsWith('#')){
+      const target=document.querySelector(href);
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+    }
+  })
+});
+</script>
+</body>
+</html>
